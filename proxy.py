@@ -4,8 +4,10 @@ import requests, random, time, threading, concurrent.futures
 from fake_useragent import UserAgent
 # @esraryakan
 app = Flask(__name__)
-CORS(app)
-UA = UserAgent()
+@app.route("/")
+def home():
+    return app.send_static_file("index.html")
+
 
 OTP_URLS = [
     'https://oauth.telegram.org/auth/request?bot_id=1852523856&origin=https%3A%2F%2Fcabinet.presscode.app&embed=1&return_to=https%3A%2F%2Fcabinet.presscode.app%2Flogin',
